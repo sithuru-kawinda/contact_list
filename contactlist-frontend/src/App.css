@@ -9,7 +9,7 @@
 :root {
   --color-soil: #3b2f2f;
   --color-bark: #5c4033;
-  --color-moss: #4a6741;
+  --color-moss: #4a6741;  
   --color-sage: #7a9e7e;
   --color-fern: #a8c5a0;
   --color-cream: #f5f0e8;
@@ -28,6 +28,9 @@
   --radius-xl: 28px;
   --shadow-soft: 0 4px 24px rgba(59, 47, 47, 0.08), 0 1px 4px rgba(59, 47, 47, 0.04);
   --shadow-card: 0 8px 32px rgba(59, 47, 47, 0.1), 0 2px 8px rgba(59, 47, 47, 0.06);
+  /* Validation colors */
+  --color-invalid: #d36868;
+  --color-valid: #245316cc;
 }
 
 body {
@@ -113,7 +116,7 @@ body {
 }
 
 .feature-icon {
-  font-size: 36px;
+  font-size: 30px;
   margin-bottom: 12px;
   display: block;
 }
@@ -135,7 +138,7 @@ body {
 
 .home-buttons {
   display: flex;
-  gap: 14px;
+  gap: 16px;
   justify-content: center;
   margin-top: 36px;
 }
@@ -173,7 +176,7 @@ body {
   box-shadow: 0 6px 20px rgba(74, 103, 65, 0.2);
 }
 
-/* ── Auth Pages ────────────────────────────────── */
+/* ── Auth Pages - (like Register Page ad login page...)─────────────────────── */
 
 .auth-container {
   min-height: 100vh;
@@ -210,11 +213,12 @@ body {
   display: block;
   margin-bottom: 7px;
   color: var(--color-text-soft);
-  font-weight: 500;
+  font-weight: 800;
   font-size: 13.5px;
   letter-spacing: 0.3px;
 }
 
+/* Base input styles */
 .form-group input {
   width: 100%;
   padding: 11px 14px;
@@ -237,6 +241,112 @@ body {
   color: var(--color-text-hint);
 }
 
+/*  VALIDATION STYLES  */
+/* Required field - RED border when empty */
+.form-group input:required:invalid {
+  border-color: var(--color-invalid);
+  background-color: rgba(193, 103, 58, 0.02);
+}
+
+/* Required field - GREEN border when filled (valid) */
+.form-group input:required:valid {
+  border-color: var(--color-valid);
+  background-color: rgba(74, 171, 45, 0.02);
+}
+
+/* Optional fields with validation */
+.form-group input:invalid:not(:required) {
+  border-color: var(--color-invalid);
+}
+
+.form-group input:valid:not(:required) {
+  border-color: var(--color-valid);
+}
+
+/* Focus states for validation */
+.form-group input:required:invalid:focus {
+  border-color: var(--color-invalid);
+  box-shadow: 0 0 0 2px rgba(193, 103, 58, 0.1);
+}
+
+.form-group input:required:valid:focus {
+  border-color: var(--color-valid);
+  box-shadow: 0 0 0 2px rgba(81, 193, 47, 0.1);
+  box-shadow: red(74,52);
+}
+
+/* Password match validation (requires JavaScript class) */
+.form-group input.match-error {
+  border-color: var(--color-invalid);
+}
+
+.form-group input.match-success {
+  border-color: var(--color-valid);
+}
+
+/* Validation message styling */
+.validation-message {
+  font-size: 11px;
+  margin-top: 5px;
+  display: block;
+  color: var(--color-invalid);
+  font-weight: 400;
+}
+
+.success-message {
+  color: var(--color-valid);
+  font-size: 11px;
+  margin-top: 5px;
+  display: block;
+}
+
+/* Password strength indicator */
+.password-strength {
+  height: 3px;
+  margin-top: 8px;
+  border-radius: 3px;
+  transition: all 0.2s ease;
+  background: var(--color-stone);
+}
+
+.password-strength.weak {
+  background: var(--color-invalid);
+  width: 33%;
+}
+
+.password-strength.medium {
+  background: #e6b422;
+  width: 66%;
+}
+
+.password-strength.strong {
+  background: var(--color-valid);
+  width: 100%;
+}
+
+/* Field hint text */
+.field-hint {
+  font-size: 11px;
+  color: var(--color-text-hint);
+  margin-top: 4px;
+  display: block;
+}
+
+/* Submit button disabled state */
+.auth-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  background: var(--color-stone);
+}
+
+.auth-btn:disabled:hover {
+  transform: none;
+  box-shadow: none;
+  background: var(--color-stone);
+}
+
+/* Continue with existing auth button styles */
 .auth-btn {
   width: 100%;
   padding: 13px;
@@ -543,7 +653,7 @@ body {
   box-shadow: 0 5px 16px rgba(59, 47, 47, 0.18);
 }
 
-/* ── Form Page ─────────────────────────────────── */
+/* ──────────────────── Form Page ───────────────── */
 
 .form-page {
   max-width: 620px;
@@ -606,9 +716,9 @@ body {
 .btn-cancel:hover {
   background: var(--color-stone);
   color: var(--color-soil);
-}
+}  
 
-/* ── Loading ───────────────────────────────────── */
+/* ─────────────────── Loading ──────────────────── */
 
 .loading-container {
   text-align: center;
@@ -666,7 +776,7 @@ body {
   .contacts-grid {
     grid-template-columns: 1fr;
   }
-
+  
   .auth-card {
     padding: 32px 28px;
   }

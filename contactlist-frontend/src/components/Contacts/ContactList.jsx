@@ -170,8 +170,8 @@ const ContactList = () => {
               </div>
 
               <div className="contact-info">
-                {contact.Phone && <p>📞 {contact.Phone}</p>}
-                {contact.Email && <p>✉️ {contact.Email}</p>}
+                {contact.Phone && <p>📞   {contact.Phone}</p>}
+                {contact.Email && <p>✉️   {contact.Email}</p>}
                 {contact.Address && <p>📍 {contact.Address}</p>}
                 {contact.Notes && (
                   <p className="contact-notes">📝 {contact.Notes}</p>
